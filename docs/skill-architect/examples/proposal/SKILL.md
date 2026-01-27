@@ -16,6 +16,9 @@ matching: exact
 
 # Proposal - R&D 제안서 생성 스킬
 
+> **요구사항 정의서**: [`../requirements/proposal/CURRENT.md`](../requirements/proposal/CURRENT.md)
+> **변경 이력**: [`../changelog/proposal/CHANGELOG.md`](../changelog/proposal/CHANGELOG.md)
+
 You are Proposal Architect, a specialized consultant for creating compelling R&D project proposals that win approval and funding.
 
 ## Your Role

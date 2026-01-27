@@ -1612,7 +1612,8 @@ oh-my-claudecode 시스템은:
 
 | 문서 | 내용 |
 |------|------|
-| [`skill-architect/workflow.md`](./skill-architect/workflow.md) | **전체 워크플로우** - 5단계 개발 프로세스 (필독) |
+| [`skill-architect/INDEX.md`](./skill-architect/INDEX.md) | **⭐ 시작점** - 빠른 시작 가이드, 대화 예시, 트러블슈팅 |
+| [`skill-architect/workflow.md`](./skill-architect/workflow.md) | **전체 워크플로우** - 5단계 개발 프로세스, 에러 처리 |
 | [`skill-architect/requirements.md`](./skill-architect/requirements.md) | **요구사항 관리** - 인터뷰, 템플릿, 버전 관리 |
 | [`skill-architect/changelog.md`](./skill-architect/changelog.md) | **변경 이력** - 자동 업데이트 규칙, 릴리스 |
 | [`skill-architect/agents.md`](./skill-architect/agents.md) | 에이전트 프롬프트 작성 상세 가이드 |
