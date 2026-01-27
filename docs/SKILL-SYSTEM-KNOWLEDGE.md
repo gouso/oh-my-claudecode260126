@@ -1608,6 +1608,17 @@ oh-my-claudecode 시스템은:
 
 > **목적**: 다른 레포지토리의 Claude Code 인스턴스가 이 섹션을 읽고 **완전한 스킬 패키지**를 자율적으로 생성할 수 있도록 하는 메타 스킬
 
+### 📚 상세 문서
+
+| 문서 | 내용 |
+|------|------|
+| [`skill-architect/agents.md`](./skill-architect/agents.md) | 에이전트 프롬프트 작성 상세 가이드 |
+| [`skill-architect/commands.md`](./skill-architect/commands.md) | 커맨드 정의 상세 가이드 |
+| [`skill-architect/hooks.md`](./skill-architect/hooks.md) | 훅 스크립트 작성 상세 가이드 |
+| [`skill-architect/src.md`](./skill-architect/src.md) | 소스 코드 작성 상세 가이드 |
+| [`skill-architect/mcp.md`](./skill-architect/mcp.md) | MCP 서버 구현 상세 가이드 |
+| [`skill-architect/examples/`](./skill-architect/examples/) | 완전한 스킬 예시 |
+
 ### 개요
 
 Skill Architect는 스킬을 만드는 스킬입니다. 사용자와의 인터뷰를 통해 요구사항을 정의하고, 표준화된 폴더 구조와 파일 템플릿을 사용하여 완전한 스킬 패키지를 생성합니다.
@@ -1757,6 +1768,20 @@ apps/
 | `.state/` | ⚪ | 런타임 상태 (자동) | 런타임 |
 
 **범례**: ✅ 필수, 📋 권장, ⚪ 선택
+
+### 상세 가이드 참조
+
+각 폴더별 상세 작성 가이드, 템플릿, 예시는 `docs/skill-architect/` 폴더를 참조하세요:
+
+| 폴더 | 상세 가이드 | 내용 |
+|------|------------|------|
+| `agents/` | [`docs/skill-architect/agents.md`](./skill-architect/agents.md) | 에이전트 프롬프트 작성법, XML 태그 구조, 모델 선택, 완전한 템플릿 |
+| `commands/` | [`docs/skill-architect/commands.md`](./skill-architect/commands.md) | 커맨드 유형별 작성법, 옵션 처리, 워크플로우 설계, 예시 |
+| `hooks/` | [`docs/skill-architect/hooks.md`](./skill-architect/hooks.md) | 이벤트 타입별 훅 작성법, Bash/Node.js 템플릿, 상태 관리 |
+| `src/` | [`docs/skill-architect/src.md`](./skill-architect/src.md) | TypeScript/Python 패턴, 빌드 설정, 테스트 작성법 |
+| `mcp/` | [`docs/skill-architect/mcp.md`](./skill-architect/mcp.md) | MCP 서버 구현, 도구/리소스 정의, Claude Code 연동 |
+
+**완전한 예시**: [`docs/skill-architect/examples/proposal/`](./skill-architect/examples/proposal/) - 제안서 작성 스킬 전체 구현
 
 ---
 
