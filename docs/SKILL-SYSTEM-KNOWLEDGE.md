@@ -1612,12 +1612,15 @@ oh-my-claudecode 시스템은:
 
 | 문서 | 내용 |
 |------|------|
+| [`skill-architect/workflow.md`](./skill-architect/workflow.md) | **전체 워크플로우** - 5단계 개발 프로세스 (필독) |
+| [`skill-architect/requirements.md`](./skill-architect/requirements.md) | **요구사항 관리** - 인터뷰, 템플릿, 버전 관리 |
+| [`skill-architect/changelog.md`](./skill-architect/changelog.md) | **변경 이력** - 자동 업데이트 규칙, 릴리스 |
 | [`skill-architect/agents.md`](./skill-architect/agents.md) | 에이전트 프롬프트 작성 상세 가이드 |
 | [`skill-architect/commands.md`](./skill-architect/commands.md) | 커맨드 정의 상세 가이드 |
 | [`skill-architect/hooks.md`](./skill-architect/hooks.md) | 훅 스크립트 작성 상세 가이드 |
 | [`skill-architect/src.md`](./skill-architect/src.md) | 소스 코드 작성 상세 가이드 |
 | [`skill-architect/mcp.md`](./skill-architect/mcp.md) | MCP 서버 구현 상세 가이드 |
-| [`skill-architect/examples/`](./skill-architect/examples/) | 완전한 스킬 예시 |
+| [`skill-architect/examples/`](./skill-architect/examples/) | **완전한 예시** - proposal 스킬 전체 구현 |
 
 ### 개요
 
@@ -1676,10 +1679,23 @@ Skill Architect는 스킬을 만드는 스킬입니다. 사용자와의 인터�
 apps/
 ├── INDEX.md                        # 마스터 인덱스 (모든 스킬 목록)
 │
-└── {skill-name}/                   # 각 스킬 패키지 루트
+├── requirements/                   # [필수] 요구사항 전용 폴더 (구현과 분리)
+│   ├── INDEX.md                    # 요구사항 목록 및 상태
+│   └── {skill-name}/               # 스킬별 요구사항
+│       ├── CURRENT.md              # 현재 승인된 요구사항
+│       ├── v1.0.0.md               # 버전별 스냅샷
+│       ├── INTERVIEW.md            # 인터뷰 기록
+│       └── DECISIONS.md            # 주요 결정 사항
+│
+├── changelog/                      # [필수] 변경 이력 전용 폴더
+│   ├── INDEX.md                    # 전체 변경 요약 (자동 생성)
+│   └── {skill-name}/               # 스킬별 변경 이력
+│       ├── CHANGELOG.md            # 상세 변경 이력
+│       └── RELEASES.md             # 릴리스 노트
+│
+└── {skill-name}/                   # 각 스킬 패키지 루트 (구현)
     │
     ├── SKILL.md                    # [필수] 스킬 정의 (YAML frontmatter + 내용)
-    ├── REQUIREMENTS.md             # [필수] 요구사항 정의서
     ├── DEPENDENCIES.md             # [필수] 의존성 그래프 및 연쇄 업데이트 규칙
     │
     ├── agents/                     # [권장] 이 스킬 전용 에이전트
@@ -1773,15 +1789,18 @@ apps/
 
 각 폴더별 상세 작성 가이드, 템플릿, 예시는 `docs/skill-architect/` 폴더를 참조하세요:
 
-| 폴더 | 상세 가이드 | 내용 |
-|------|------------|------|
-| `agents/` | [`docs/skill-architect/agents.md`](./skill-architect/agents.md) | 에이전트 프롬프트 작성법, XML 태그 구조, 모델 선택, 완전한 템플릿 |
-| `commands/` | [`docs/skill-architect/commands.md`](./skill-architect/commands.md) | 커맨드 유형별 작성법, 옵션 처리, 워크플로우 설계, 예시 |
-| `hooks/` | [`docs/skill-architect/hooks.md`](./skill-architect/hooks.md) | 이벤트 타입별 훅 작성법, Bash/Node.js 템플릿, 상태 관리 |
-| `src/` | [`docs/skill-architect/src.md`](./skill-architect/src.md) | TypeScript/Python 패턴, 빌드 설정, 테스트 작성법 |
-| `mcp/` | [`docs/skill-architect/mcp.md`](./skill-architect/mcp.md) | MCP 서버 구현, 도구/리소스 정의, Claude Code 연동 |
+| 폴더/주제 | 상세 가이드 | 내용 |
+|----------|------------|------|
+| **워크플로우** | [`workflow.md`](./skill-architect/workflow.md) | 5단계 개발 프로세스, 단계별 출력 형식, 상태 전이 |
+| `requirements/` | [`requirements.md`](./skill-architect/requirements.md) | 인터뷰 프로세스, 요구사항 템플릿, 버전 관리, 승인 절차 |
+| `changelog/` | [`changelog.md`](./skill-architect/changelog.md) | 자동 업데이트 규칙, Keep a Changelog 형식, 릴리스 프로세스 |
+| `agents/` | [`agents.md`](./skill-architect/agents.md) | 에이전트 프롬프트 작성법, XML 태그 구조, 모델 선택, 완전한 템플릿 |
+| `commands/` | [`commands.md`](./skill-architect/commands.md) | 커맨드 유형별 작성법, 옵션 처리, 워크플로우 설계, 예시 |
+| `hooks/` | [`hooks.md`](./skill-architect/hooks.md) | 이벤트 타입별 훅 작성법, Bash/Node.js 템플릿, 상태 관리 |
+| `src/` | [`src.md`](./skill-architect/src.md) | TypeScript/Python 패턴, 빌드 설정, 테스트 작성법 |
+| `mcp/` | [`mcp.md`](./skill-architect/mcp.md) | MCP 서버 구현, 도구/리소스 정의, Claude Code 연동 |
 
-**완전한 예시**: [`docs/skill-architect/examples/proposal/`](./skill-architect/examples/proposal/) - 제안서 작성 스킬 전체 구현
+**완전한 예시**: [`docs/skill-architect/examples/`](./skill-architect/examples/) - proposal 스킬 전체 구현 (requirements, changelog, skill 폴더 포함)
 
 ---
 
