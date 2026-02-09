@@ -1,0 +1,12 @@
+project:
+  type: default
+  output-dir: _output
+
+format:
+  docx:
+    reference-doc: custom-reference.docx
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    highlight-style: github
+    lang: ko
